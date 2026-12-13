@@ -265,12 +265,18 @@ public partial class MainWindow : Window
             await ReadExactlyAsync(stream, header, token);
             var packetType = header[0];
             var length = BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(1));
-            if (length < 0 || length > FileChunkSize && packetType == PacketFileChunk ||
-                length > MaxClipboardBytes && packetType == PacketClipboard ||
-                length > InputPayloadLength && packetType == PacketInput ||
-                length > 4096 && packetType == PacketFileStart ||
-                packetType == PacketFileEnd && length != 0)
-                throw new IOException("Некорректный размер входящего пакета.");
+            var maxLength = packetType switch
+            {
+                PacketInput => InputPayloadLength,
+                PacketClipboard => MaxClipboardBytes,
+                PacketFileStart => 4096,
+                PacketFileChunk => FileChunkSize,
+                PacketFileEnd => 0,
+                _ => -1
+            };
+            if (length < 0 || maxLength < 0 || length > maxLength ||
+                packetType == PacketInput && length != InputPayloadLength)
+                throw new IOException("Некорректный тип или размер входящего пакета.");
 
             var payload = new byte[length];
             if (length > 0) await ReadExactlyAsync(stream, payload, token);
@@ -716,14 +722,18 @@ public partial class MainWindow : Window
             var packetType = header[0];
             var length = BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(1));
 
-            if (length < 0 ||
-                packetType == PacketVideo && (length == 0 || length > MaxFrameBytes) ||
-                packetType == PacketClipboard && length > MaxClipboardBytes ||
-                packetType == PacketFileChunk && length > FileChunkSize ||
-                packetType == PacketFileStart && length > 4096 ||
-                packetType == PacketInput ||
-                packetType == PacketFileEnd && length != 0)
-                throw new IOException("Некорректный входящий пакет.");
+            var maxLength = packetType switch
+            {
+                PacketVideo => MaxFrameBytes,
+                PacketClipboard => MaxClipboardBytes,
+                PacketFileStart => 4096,
+                PacketFileChunk => FileChunkSize,
+                PacketFileEnd => 0,
+                _ => -1
+            };
+            if (length < 0 || maxLength < 0 || length > maxLength ||
+                packetType == PacketVideo && length == 0 || packetType == PacketInput)
+                throw new IOException("Некорректный тип или размер входящего пакета.");
 
             var payload = new byte[length];
             if (length > 0) await ReadExactlyAsync(stream, payload, token);
@@ -847,7 +857,7 @@ public partial class MainWindow : Window
                     });
 
                     if (current != null &&
-                        current.Length <= MaxClipboardBytes / 2 &&
+                        Encoding.UTF8.GetByteCount(current) <= MaxClipboardBytes &&
                         current != lastSent &&
                         current != _lastClipboardReceived)
                     {
