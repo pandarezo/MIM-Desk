@@ -61,8 +61,8 @@ internal sealed class ConnectionApprovalWindow : Window
 
         var buttons = new StackPanel
         {
-            Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Right
+            Orientation = System.Windows.Controls.Orientation.Horizontal,
+            HorizontalAlignment = System.Windows.HorizontalAlignment.Right
         };
         buttons.Children.Add(MakeButton("Запретить", "#991B1B", () => Finish(ConnectionApprovalChoice.Deny)));
         buttons.Children.Add(MakeButton("Разрешить один раз", "#374151", () => Finish(ConnectionApprovalChoice.AllowOnce)));
