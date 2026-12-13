@@ -38,7 +38,7 @@ internal sealed class TrustedDevicesWindow : Window
         {
             Text = "Эти устройства могут подключаться без повторного подтверждения. Удалённые устройства снова будут спрашивать разрешение.",
             FontSize = 12,
-            Foreground = new SolidColorBrush(Color.FromRgb(156, 163, 175)),
+            Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(156, 163, 175)),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 5, 0, 0)
         });
@@ -47,9 +47,9 @@ internal sealed class TrustedDevicesWindow : Window
 
         _list = new System.Windows.Controls.ListBox
         {
-            Background = new SolidColorBrush(Color.FromRgb(31, 41, 55)),
+            Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(31, 41, 55)),
             Foreground = System.Windows.Media.Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromRgb(55, 65, 81)),
+            BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(55, 65, 81)),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8),
             DisplayMemberPath = "DisplayText"
