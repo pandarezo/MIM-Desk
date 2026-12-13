@@ -18,7 +18,7 @@ internal sealed class TrustedDevicesWindow : Window
         MinWidth = 540;
         MinHeight = 330;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = new SolidColorBrush(Color.FromRgb(17, 24, 39));
+        Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(17, 24, 39));
         Foreground = Brushes.White;
         ShowInTaskbar = false;
 
@@ -98,13 +98,13 @@ internal sealed class TrustedDevicesWindow : Window
         if (_list.SelectedItem is not TrustedDevice selected)
             return;
 
-        var result = MessageBox.Show(
+        var result = System.Windows.MessageBox.Show(
             $"Удалить «{selected.Name}» из белого списка?\nПри следующем подключении устройство снова запросит разрешение.",
             "MIM Desk",
-            MessageBoxButton.YesNo,
-            MessageBoxImage.Question);
+            System.Windows.MessageBoxButton.YesNo,
+            System.Windows.MessageBoxImage.Question);
 
-        if (result != MessageBoxResult.Yes)
+        if (result != System.Windows.MessageBoxResult.Yes)
             return;
 
         _store.Remove(selected.Fingerprint);
