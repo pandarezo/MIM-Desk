@@ -1,0 +1,85 @@
+name: Build MIM Desk for Windows
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths-ignore:
+      - "**/*.md"
+      - "**/*.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Find latest project
+        id: project
+        shell: pwsh
+        run: |
+          $projects = Get-ChildItem -Directory | Where-Object {
+            $_.Name -match '^(RemoteDesk|MIM_Desk)_\d+\.\d+\.\d+$' -and
+            (Get-ChildItem -LiteralPath $_.FullName -Filter *.csproj -File | Measure-Object).Count -gt 0
+          }
+          if (-not $projects) {
+            throw "No versioned project folder containing a .csproj file was found."
+          }
+          $latest = $projects | Sort-Object {
+            [version]($_.Name -replace '^(RemoteDesk|MIM_Desk)_', '')
+          } -Descending | Select-Object -First 1
+          $projectFile = Get-ChildItem -LiteralPath $latest.FullName -Filter *.csproj -File | Select-Object -First 1
+          "project_dir=$($latest.FullName)" >> $env:GITHUB_OUTPUT
+          "project_file=$($projectFile.FullName)" >> $env:GITHUB_OUTPUT
+          "version=$($latest.Name -replace '^(RemoteDesk|MIM_Desk)_', '')" >> $env:GITHUB_OUTPUT
+          "folder=$($latest.Name)" >> $env:GITHUB_OUTPUT
+          Write-Host "Building $($projectFile.FullName)"
+
+      - name: Publish self-contained Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish "${{ steps.project.outputs.project_file }}" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "publish"
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed." }
+
+      - name: Prepare ZIP package
+        shell: pwsh
+        run: |
+          $version = "${{ steps.project.outputs.version }}"
+          $folder = "MIM_Desk_$version"
+          $package = "package/$folder"
+          New-Item -ItemType Directory -Force -Path $package | Out-Null
+          Copy-Item -Path "publish/*" -Destination $package -Recurse -Force
+          $readme = Join-Path "${{ steps.project.outputs.project_dir }}" "README.txt"
+          if (Test-Path $readme) { Copy-Item $readme $package }
+          if (-not (Get-ChildItem -Path $package -Filter *.exe -File)) {
+            throw "Published EXE was not found in the package."
+          }
+          $zip = "MIM_Desk_" + $version + "_win-x64.zip"
+          Compress-Archive -Path "package/$folder" -DestinationPath $zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MIM_Desk_${{ steps.project.outputs.version }}_win-x64
+          path: MIM_Desk_${{ steps.project.outputs.version }}_win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach ZIP to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MIM_Desk_${{ steps.project.outputs.version }}_win-x64.zip
+          generate_release_notes: true
