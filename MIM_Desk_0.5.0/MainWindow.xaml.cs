@@ -180,7 +180,7 @@ public partial class MainWindow : Window
                 await Dispatcher.InvokeAsync(() =>
                 {
                     var result = System.Windows.MessageBox.Show(
-                        $"Компьютер {client.Client.RemoteEndPoint} запрашивает просмотр экрана и управление мышью и клавиатурой.\n\nРазрешить полный удалённый доступ на время этого сеанса?",
+                        $"Компьютер {client.Client.RemoteEndPoint} запрашивает просмотр экрана, управление мышью и клавиатурой, передачу файлов и доступ к текстовому буферу обмена.\n\nВо время сеанса этот компьютер сможет отправлять файлы на твой ПК. Полученные файлы сохраняются в папку «Загрузки\\MIM Desk Received». Разрешить подключение?",
                         "MIM Desk — запрос удалённого управления",
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Question);
