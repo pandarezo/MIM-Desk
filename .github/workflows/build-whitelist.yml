@@ -13,9 +13,10 @@ on:
 permissions:
   contents: read
 
+# Use a fresh group to avoid any orphaned queued run from the previous group.
 concurrency:
-  group: mim-desk-whitelist-build
-  cancel-in-progress: true
+  group: mim-desk-whitelist-build-recovery-20261213
+  cancel-in-progress: false
 
 jobs:
   build:
