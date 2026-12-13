@@ -24,7 +24,7 @@ internal sealed class ConnectionApprovalWindow : Window
         MinHeight = 330;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = new SolidColorBrush(Color.FromRgb(17, 24, 39));
+        Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(17, 24, 39));
         Foreground = Brushes.White;
         ShowInTaskbar = false;
 
@@ -94,6 +94,5 @@ internal sealed class ConnectionApprovalWindow : Window
     {
         Decision = choice;
         DialogResult = true;
-        Close();
     }
 }
