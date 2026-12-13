@@ -45,7 +45,7 @@ internal sealed class ConnectionApprovalWindow : Window
         {
             Text = $"Устройство: {deviceName}\nАдрес: {remoteAddress}\nОтпечаток ключа: {fingerprint}",
             FontSize = 13,
-            Foreground = new SolidColorBrush(Color.FromRgb(203, 213, 225)),
+            Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(203, 213, 225)),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 12)
         });
@@ -53,7 +53,7 @@ internal sealed class ConnectionApprovalWindow : Window
         {
             Text = "Можно разрешить подключение только сейчас или добавить этот компьютер в белый список. Доверенные устройства в дальнейшем подключаются без повторного вопроса.",
             FontSize = 13,
-            Foreground = new SolidColorBrush(Color.FromRgb(156, 163, 175)),
+            Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(156, 163, 175)),
             TextWrapping = TextWrapping.Wrap
         });
         Grid.SetRow(content, 0);
