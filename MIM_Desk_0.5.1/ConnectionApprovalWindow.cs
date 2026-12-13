@@ -25,7 +25,7 @@ internal sealed class ConnectionApprovalWindow : Window
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(17, 24, 39));
-        Foreground = Brushes.White;
+        Foreground = System.Windows.Media.Brushes.White;
         ShowInTaskbar = false;
 
         var root = new Grid { Margin = new Thickness(22) };
@@ -38,7 +38,7 @@ internal sealed class ConnectionApprovalWindow : Window
             Text = "Запрос от нового компьютера",
             FontSize = 21,
             FontWeight = FontWeights.SemiBold,
-            Foreground = Brushes.White,
+            Foreground = System.Windows.Media.Brushes.White,
             Margin = new Thickness(0, 0, 0, 14)
         });
         content.Children.Add(new TextBlock
@@ -75,14 +75,14 @@ internal sealed class ConnectionApprovalWindow : Window
 
     private Button MakeButton(string text, string color, Action click)
     {
-        var button = new Button
+        var button = new System.Windows.Controls.Button
         {
             Content = text,
             Height = 38,
             Padding = new Thickness(12, 0, 12, 0),
             Margin = new Thickness(6, 12, 0, 0),
-            Background = (Brush)new BrushConverter().ConvertFromString(color),
-            Foreground = Brushes.White,
+            Background = (System.Windows.Media.Brush)new BrushConverter().ConvertFromString(color),
+            Foreground = System.Windows.Media.Brushes.White,
             BorderThickness = new Thickness(0),
             FontWeight = FontWeights.SemiBold
         };
