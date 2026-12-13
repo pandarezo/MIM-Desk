@@ -19,7 +19,7 @@ internal sealed class TrustedDevicesWindow : Window
         MinHeight = 330;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(17, 24, 39));
-        Foreground = Brushes.White;
+        Foreground = System.Windows.Media.Brushes.White;
         ShowInTaskbar = false;
 
         var root = new Grid { Margin = new Thickness(18) };
@@ -45,10 +45,10 @@ internal sealed class TrustedDevicesWindow : Window
         Grid.SetRow(heading, 0);
         root.Children.Add(heading);
 
-        _list = new ListBox
+        _list = new System.Windows.Controls.ListBox
         {
             Background = new SolidColorBrush(Color.FromRgb(31, 41, 55)),
-            Foreground = Brushes.White,
+            Foreground = System.Windows.Media.Brushes.White,
             BorderBrush = new SolidColorBrush(Color.FromRgb(55, 65, 81)),
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8),
@@ -73,14 +73,14 @@ internal sealed class TrustedDevicesWindow : Window
 
     private Button MakeButton(string text, string color, Action click)
     {
-        var button = new Button
+        var button = new System.Windows.Controls.Button
         {
             Content = text,
             Height = 38,
             Padding = new Thickness(14, 0, 14, 0),
             Margin = new Thickness(8, 12, 0, 0),
-            Background = (Brush)new BrushConverter().ConvertFromString(color),
-            Foreground = Brushes.White,
+            Background = (System.Windows.Media.Brush)new BrushConverter().ConvertFromString(color),
+            Foreground = System.Windows.Media.Brushes.White,
             BorderThickness = new Thickness(0)
         };
         button.Click += (_, _) => click();
