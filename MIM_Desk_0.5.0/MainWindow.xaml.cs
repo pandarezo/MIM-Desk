@@ -288,6 +288,42 @@ public partial class MainWindow : Window
         }
     }
 
+    private void ApplyRemoteInput(byte[] payload)
+    {
+        if (payload.Length != InputPayloadLength)
+            throw new IOException("Некорректная команда управления.");
+
+        var type = (RemoteInputType)payload[0];
+        var x = BinaryPrimitives.ReadInt32BigEndian(payload.AsSpan(1, 4));
+        var y = BinaryPrimitives.ReadInt32BigEndian(payload.AsSpan(5, 4));
+        var data = BinaryPrimitives.ReadInt32BigEndian(payload.AsSpan(9, 4));
+        var virtualKey = BinaryPrimitives.ReadUInt16BigEndian(payload.AsSpan(13, 2));
+
+        switch (type)
+        {
+            case RemoteInputType.MouseMove:
+                MoveRemoteMouse(x, y);
+                break;
+            case RemoteInputType.MouseDown:
+                SetRemoteMouseButton(data, true);
+                break;
+            case RemoteInputType.MouseUp:
+                SetRemoteMouseButton(data, false);
+                break;
+            case RemoteInputType.MouseWheel:
+                mouse_event(MouseWheelFlag, 0, 0, unchecked((uint)data), UIntPtr.Zero);
+                break;
+            case RemoteInputType.KeyDown:
+                SetRemoteKey(virtualKey, true);
+                break;
+            case RemoteInputType.KeyUp:
+                SetRemoteKey(virtualKey, false);
+                break;
+            default:
+                throw new IOException("Неизвестная команда управления.");
+        }
+    }
+
     private static void MoveRemoteMouse(int normalizedX, int normalizedY)
     {
         var bounds = System.Windows.Forms.Screen.PrimaryScreen?.Bounds
@@ -388,7 +424,7 @@ public partial class MainWindow : Window
         using var output = new MemoryStream();
         var jpeg = ImageCodecInfo.GetImageEncoders().First(codec => codec.MimeType == "image/jpeg");
         using var parameters = new EncoderParameters(1);
-        parameters.Param[0] = new EncoderParameter(Encoder.Quality, 55L);
+        parameters.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 55L);
         resized.Save(output, jpeg, parameters);
         return output.ToArray();
     }
