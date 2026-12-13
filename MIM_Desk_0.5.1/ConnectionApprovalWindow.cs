@@ -73,7 +73,7 @@ internal sealed class ConnectionApprovalWindow : Window
         Content = root;
     }
 
-    private Button MakeButton(string text, string color, Action click)
+    private System.Windows.Controls.Button MakeButton(string text, string color, Action click)
     {
         var button = new System.Windows.Controls.Button
         {
