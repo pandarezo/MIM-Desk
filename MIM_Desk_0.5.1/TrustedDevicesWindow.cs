@@ -59,8 +59,8 @@ internal sealed class TrustedDevicesWindow : Window
 
         var buttons = new StackPanel
         {
-            Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Right
+            Orientation = System.Windows.Controls.Orientation.Horizontal,
+            HorizontalAlignment = System.Windows.HorizontalAlignment.Right
         };
         buttons.Children.Add(MakeButton("Удалить выбранное", "#991B1B", RemoveSelected));
         buttons.Children.Add(MakeButton("Закрыть", "#374151", Close));
