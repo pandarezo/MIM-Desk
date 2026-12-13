@@ -372,7 +372,7 @@ public partial class MainWindow : Window
 
         StatusText.Text = text;
         StatusText.Foreground = new SolidColorBrush(
-            (Color)ColorConverter.ConvertFromString(color));
+            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(color));
     }
 
     private void AddLog(string message)
