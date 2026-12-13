@@ -33,7 +33,7 @@ public partial class MainWindow : Window
     private const uint MouseMiddleUp = 0x0040;
     private const uint MouseXDown = 0x0080;
     private const uint MouseXUp = 0x0100;
-    private const uint MouseWheel = 0x0800;
+    private const uint MouseWheelFlag = 0x0800;
     private const uint KeyUpFlag = 0x0002;
     private const uint KeyExtendedFlag = 0x0001;
 
@@ -286,7 +286,7 @@ public partial class MainWindow : Window
                 SetRemoteMouseButton(data, false);
                 break;
             case RemoteInputType.MouseWheel:
-                mouse_event(MouseWheel, 0, 0, unchecked((uint)data), UIntPtr.Zero);
+                mouse_event(MouseWheelFlag, 0, 0, unchecked((uint)data), UIntPtr.Zero);
                 break;
             case RemoteInputType.KeyDown:
                 SetRemoteKey(virtualKey, true);
@@ -554,7 +554,7 @@ public partial class MainWindow : Window
         return true;
     }
 
-    private async void ScreenImage_PreviewMouseMove(object sender, MouseEventArgs e)
+    private async void ScreenImage_PreviewMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
     {
         if (_controllerStream == null ||
             Environment.TickCount64 - _lastMouseMoveTick < MouseMoveIntervalMs)
@@ -616,7 +616,7 @@ public partial class MainWindow : Window
         await TrySendInputAsync(RemoteInputType.MouseWheel, data: e.Delta);
     }
 
-    private async void ScreenImage_PreviewKeyDown(object sender, KeyEventArgs e)
+    private async void ScreenImage_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
         if (_controllerStream == null)
             return;
@@ -630,7 +630,7 @@ public partial class MainWindow : Window
         await TrySendInputAsync(RemoteInputType.KeyDown, key: (ushort)virtualKey);
     }
 
-    private async void ScreenImage_PreviewKeyUp(object sender, KeyEventArgs e)
+    private async void ScreenImage_PreviewKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
     {
         if (_controllerStream == null)
             return;
