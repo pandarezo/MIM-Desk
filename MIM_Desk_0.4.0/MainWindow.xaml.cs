@@ -526,7 +526,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private bool TryGetNormalizedPosition(Point point, out int x, out int y, bool clampOutside = false)
+    private bool TryGetNormalizedPosition(System.Windows.Point point, out int x, out int y, bool clampOutside = false)
     {
         x = 0;
         y = 0;
