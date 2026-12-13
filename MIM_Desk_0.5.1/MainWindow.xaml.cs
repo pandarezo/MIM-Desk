@@ -542,7 +542,7 @@ public partial class MainWindow : Window
             {
                 client.NoDelay = true;
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-                timeout.CancelAfter(TimeSpan.FromSeconds(10));
+                timeout.CancelAfter(TimeSpan.FromSeconds(60));
                 await client.ConnectAsync(ip, Port, timeout.Token);
                 var stream = client.GetStream();
 
