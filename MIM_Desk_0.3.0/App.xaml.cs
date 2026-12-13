@@ -1,7 +1,7 @@
-using System.Windows;
+using WpfApplication = System.Windows.Application;
 
 namespace RemoteDesk;
 
-public partial class App : System.Windows.Application
+public partial class App : WpfApplication
 {
 }
