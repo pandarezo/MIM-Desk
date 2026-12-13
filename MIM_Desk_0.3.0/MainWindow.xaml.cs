@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(ip) || ip == "IP не найден")
             return;
 
-        Clipboard.SetText(ip);
+        System.Windows.Clipboard.SetText(ip);
         AddLog($"IP {ip} скопирован.");
     }
 
@@ -129,7 +129,7 @@ public partial class MainWindow : Window
                 var accepted = false;
                 await Dispatcher.InvokeAsync(() =>
                 {
-                    var result = MessageBox.Show(
+                    var result = System.Windows.MessageBox.Show(
                         $"Компьютер {client.Client.RemoteEndPoint} запрашивает просмотр экрана.\n\nРазрешить подключение? Во время сеанса на этом ПК будет виден статус соединения.",
                         "MIM Desk — запрос подключения",
                         MessageBoxButton.YesNo,
@@ -185,7 +185,7 @@ public partial class MainWindow : Window
     {
         var bounds = System.Windows.Forms.Screen.PrimaryScreen?.Bounds
                      ?? throw new InvalidOperationException("Не удалось определить основной экран.");
-        using var source = new Bitmap(bounds.Width, bounds.Height, PixelFormat.Format24bppRgb);
+        using var source = new Bitmap(bounds.Width, bounds.Height, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
         using (var graphics = Graphics.FromImage(source))
         {
             graphics.CopyFromScreen(bounds.Left, bounds.Top, 0, 0, source.Size, CopyPixelOperation.SourceCopy);
@@ -194,7 +194,7 @@ public partial class MainWindow : Window
         var scale = Math.Min(1.0, (double)MaxCaptureWidth / source.Width);
         var width = Math.Max(1, (int)(source.Width * scale));
         var height = Math.Max(1, (int)(source.Height * scale));
-        using var resized = new Bitmap(width, height, PixelFormat.Format24bppRgb);
+        using var resized = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
         using (var graphics = Graphics.FromImage(resized))
         {
             graphics.CompositingQuality = CompositingQuality.HighSpeed;
@@ -216,7 +216,7 @@ public partial class MainWindow : Window
         var ipText = RemoteIpTextBox.Text.Trim();
         if (!IPAddress.TryParse(ipText, out var ip) || ip.AddressFamily != AddressFamily.InterNetwork)
         {
-            MessageBox.Show("Введи корректный IPv4-адрес, например 192.168.1.25.",
+            System.Windows.MessageBox.Show("Введи корректный IPv4-адрес, например 192.168.1.25.",
                 "MIM Desk", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
