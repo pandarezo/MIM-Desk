@@ -1,7 +1,7 @@
+using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Net.NetworkInformation;
-using System.Net.Sockets;
 using System.Windows;
 
 namespace RemoteDesk;
@@ -208,7 +208,6 @@ public partial class MainWindow : Window
                 MessageBox.Show("Соединение успешно установлено!\n\nСетевая связь между компьютерами работает.",
                     "RemoteDesk", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // Keep the TCP connection alive until the host closes it or this app exits.
                 _sessionCts = new CancellationTokenSource();
                 await reader.ReadLineAsync(_sessionCts.Token);
             }
