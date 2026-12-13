@@ -7,7 +7,7 @@ namespace RemoteDesk;
 internal sealed class TrustedDevicesWindow : Window
 {
     private readonly TrustedDeviceStore _store;
-    private readonly ListBox _list;
+    private readonly System.Windows.Controls.ListBox _list;
 
     public TrustedDevicesWindow(TrustedDeviceStore store)
     {
@@ -71,7 +71,7 @@ internal sealed class TrustedDevicesWindow : Window
         Refresh();
     }
 
-    private Button MakeButton(string text, string color, Action click)
+    private System.Windows.Controls.Button MakeButton(string text, string color, Action click)
     {
         var button = new System.Windows.Controls.Button
         {
